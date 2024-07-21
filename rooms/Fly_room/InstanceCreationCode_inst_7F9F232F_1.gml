@@ -1,0 +1,1 @@
+sprite_index = spr_Tap_to_fly_2
