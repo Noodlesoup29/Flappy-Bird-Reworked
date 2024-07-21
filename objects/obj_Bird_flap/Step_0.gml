@@ -25,6 +25,7 @@ if canFlap {
 		}
 
 		if keyboard_check_pressed(vk_space) or mouse_check_button_pressed(mb_left) or device_mouse_check_button_pressed(0, mb_any){
+			audio_play_sound(snd_Flap,1,false);
 			grav = 5;
 			flappedOnce = false;
 		}

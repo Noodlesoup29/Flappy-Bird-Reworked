@@ -16,6 +16,10 @@ switch currentState {
 	
 		obj_Tap_to_fly.image_alpha = lerp(obj_Tap_to_fly.image_alpha,0,0.1);
 		
+		if !audio_is_playing(Jelly3) {
+			audio_play_sound(Jelly3,1,false);
+		}
+		
 		if obj_Bird_flap.x > 55 {
 			obj_Bird_flap.x -= 2;	
 		} else {
@@ -30,6 +34,10 @@ switch currentState {
 		
 		createPipe();
 		
+		if !audio_is_playing(Jelly3) {
+			audio_play_sound(Jelly3,1,false);
+		}
+		
 		myAlpha = lerp(myAlpha,1,0.1);
 		obj_Pause_btn.canClick = true;
 		obj_Pause_btn.image_alpha = lerp(obj_Pause_btn.image_alpha,1,0.1);
@@ -39,6 +47,8 @@ switch currentState {
 				instance_create_layer(room_width / 2, room_height / 2, "Managers" ,obj_Flash)
 				other.currentState = gameStates.Lose;	
 				grav = 1;
+				
+				playHitSounds1();
 				
 				if !place_meeting(x,y,obj_Game_floor) {
 					repeat 10 {
@@ -59,8 +69,12 @@ switch currentState {
 		obj_Pause_btn.canClick = false;
 		
 		obj_Pause_btn.image_alpha *= 0.93;
+		
+		audio_group_set_gain(Music,0,500);
 
 		with obj_Bird_flap {
+			
+			canFlap = false;
 			
 			if !place_meeting(x,y,obj_Game_floor) {
 				
@@ -69,6 +83,13 @@ switch currentState {
 				image_angle -= 5
 				x += hSpeed / 4;
 				y -= grav;
+				
+				if grav < 0 {
+					if fall_sound {
+						audio_play_sound(snd_Fall,1,false);		
+						fall_sound = false;
+					}
+				}
 			
 				if grav > -8 {
 					grav -= 0.2;
@@ -83,6 +104,7 @@ switch currentState {
 				if other.shakeOnce {
 					shakeCamera(3);	
 					other.shakeOnce = false;
+					playHitSounds2()
 					
 					repeat 10 {
 						instance_create_layer(x,y,"Bird",obj_Dust);	
@@ -107,13 +129,17 @@ switch currentState {
 						if !instance_exists(oLose_manager) {
 							var lose_= instance_create_layer(room_width/2, 635, "Lose_layer", oLose_manager);
 							
-							if global.flapBirdScore > global.flapBirdHighScore {
+							if global.flapBirdScore > global.highscore {
 								lose_.displayHighScore = true;
-								global.flapBirdHighScore = global.flapBirdScore;
+								global.highscore = global.flapBirdScore;
+							}
+							
+							if global.flapBirdScore >= 50 {
+								global.gotChamp = true;	
 							}
 							
 							lose_.valueDisplayScore = global.flapBirdScore;
-							lose_.valueDisplayHighScore = global.flapBirdHighScore;
+							lose_.valueDisplayHighScore = global.highscore;
 						}
 					}
 				}

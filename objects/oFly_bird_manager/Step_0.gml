@@ -18,6 +18,15 @@ switch currentState {
 	
 	case gameStates.Initialize:
 	
+		if !audio_is_playing(Jelly3) {
+			audio_play_sound(Jelly3,1,false);
+		}
+		
+		if !audio_is_playing(snd_Flying) {
+			audio_sound_gain(snd_Flying,1,500);
+			audio_play_sound(snd_Flying,1,false);
+		}
+	
 		obj_Tap_to_fly.image_alpha = lerp(obj_Tap_to_fly.image_alpha,0,0.1);
 		
 		if obj_Bird_flap.x > 55 {
@@ -33,6 +42,15 @@ switch currentState {
 	case gameStates.Play:
 		
 		createPipe();
+		
+		if !audio_is_playing(Jelly3) {
+			audio_play_sound(Jelly3,1,false);
+		}
+		
+		if !audio_is_playing(snd_Flying) {
+			audio_sound_gain(snd_Flying,1,500);
+			audio_play_sound(snd_Flying,1,false);
+		}
 		
 		myAlpha = lerp(myAlpha,1,0.1);
 		arrowAlpha = lerp(arrowAlpha,1,0.1);
@@ -51,6 +69,11 @@ switch currentState {
 				instance_create_layer(room_width / 2, room_height / 2, "Managers" ,obj_Flash)
 				other.currentState = gameStates.Lose;	
 				grav = 1;
+				
+				audio_stop_sound(snd_Flying);
+				audio_sound_gain(snd_Flying,0,0);
+
+				playHitSounds1();
 				
 				if !place_meeting(x,y,obj_Game_floor) {
 					repeat 10 {
@@ -75,6 +98,8 @@ switch currentState {
 		obj_Arrow_down.image_alpha = arrowAlpha;
 		obj_Arrow_up.image_alpha = arrowAlpha;
 		obj_Pause_btn.image_alpha *= 0.93;
+		
+		audio_group_set_gain(Music,0,500);
 
 		with obj_Bird_flap {
 			
@@ -85,6 +110,13 @@ switch currentState {
 				image_angle -= 5
 				x += hSpeed / 4;
 				y -= grav;
+				
+				if grav < 0 {
+					if fall_sound {
+						audio_play_sound(snd_Fall,1,false);		
+						fall_sound = false;
+					}
+				}
 			
 				if grav > -8 {
 					grav -= 0.2;
@@ -99,6 +131,7 @@ switch currentState {
 				if other.shakeOnce {
 					shakeCamera(3);	
 					other.shakeOnce = false;
+					playHitSounds2()
 					
 					repeat 10 {
 						instance_create_layer(x,y,"Bird",obj_Dust);	

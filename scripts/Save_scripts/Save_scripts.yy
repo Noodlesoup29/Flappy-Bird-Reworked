@@ -1,0 +1,13 @@
+{
+  "$GMScript":"",
+  "%Name":"Save_scripts",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"Save_scripts",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

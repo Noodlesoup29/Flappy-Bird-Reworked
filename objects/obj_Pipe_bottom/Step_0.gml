@@ -30,6 +30,8 @@ if obj_Bird_flap.x > x {
 			global.flyBirdScore++;
 		}
 		
+		audio_play_sound(snd_Coin,1,false);
+		
 		give_score = false;
 	}
 	

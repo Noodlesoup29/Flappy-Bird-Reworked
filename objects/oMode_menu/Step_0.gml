@@ -1,8 +1,8 @@
 /// @description Insert description here
 // You can write your code in this editor
 
-if y > (room_height / 2) + (room_height / 16) - 30{
-	y = lerp(y, (room_height / 2) - 30, 0.05);
+if y > (room_height / 2) + (room_height / 32) - 30{
+	y = lerp(y, (room_height / 2) - 30, 0.075);
 } else {
 	
 	if y > (room_height / 2) - 30{

@@ -9,15 +9,15 @@ draw_text_transformed(x + 70,y + 15, valueDisplayScore,2,2,0);
 draw_text_transformed(x + 70,y + 70, valueDisplayHighScore,2,2,0);
 
 if room == Flap_room {
-	if global.flapBirdHighScore >= 50 {
+	if global.highscore >= 50 {
 		myMedal = spr_Phoenix_medal;	
-	} else if global.flapBirdHighScore >= 15{
+	} else if global.highscore >= 15{
 		myMedal = spr_Gold_medal;
-	} else if global.flapBirdHighScore >= 10{
+	} else if global.highscore >= 10{
 		myMedal = spr_Silver_medal;
-	} else if global.flapBirdHighScore >= 5{
+	} else if global.highscore >= 5{
 		myMedal = spr_Bronze_medal;
-	} else if global.flapBirdHighScore >= 0{
+	} else if global.highscore >= 0{
 		myMedal = spr_No_medal;
 	}
 } else if room == Fly_room {

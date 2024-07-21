@@ -6,6 +6,7 @@ img_ang = 0;
 canFlap = false;
 
 flappedOnce = true;
+fall_sound = true;
 
 hSpeed = 4;
 rotation_number = 1;

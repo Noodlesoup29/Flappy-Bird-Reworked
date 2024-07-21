@@ -8,9 +8,15 @@ global.roomTarget = noone;
 
 global.musicOn = true;
 global.soundOn = true;
+resetMusic = true;
 
-global.flapBirdHighScore = 0;
+
+global.highscore = 0;
 global.flyBirdHighScore = 0;
+global.gotChamp = false;
+
+audio_group_load(Music);
+audio_group_load(Sounds);
 
 enum gameStates {
 
@@ -20,3 +26,5 @@ enum gameStates {
 	Lose
 	
 }
+
+loadGame();

@@ -1,0 +1,25 @@
+{
+  "$GMSound":"",
+  "%Name":"snd_Bird_floor_smash",
+  "audioGroupId":{
+    "name":"Sounds",
+    "path":"audiogroups/Sounds",
+  },
+  "bitDepth":1,
+  "bitRate":128,
+  "compression":0,
+  "conversionMode":0,
+  "duration":0.604989,
+  "name":"snd_Bird_floor_smash",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"snd_Bird_floor_smash.ogg",
+  "type":0,
+  "volume":0.3,
+}

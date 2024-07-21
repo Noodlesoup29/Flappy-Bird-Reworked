@@ -1,0 +1,25 @@
+{
+  "$GMSound":"",
+  "%Name":"snd_Flap",
+  "audioGroupId":{
+    "name":"Sounds",
+    "path":"audiogroups/Sounds",
+  },
+  "bitDepth":1,
+  "bitRate":128,
+  "compression":0,
+  "conversionMode":0,
+  "duration":1.004195,
+  "name":"snd_Flap",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"snd_Flap.ogg",
+  "type":0,
+  "volume":0.7,
+}

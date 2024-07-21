@@ -7,6 +7,7 @@ image_alpha = 0;
 isClicked = function() {
 
 	if place_meeting(x,y,oCursor) and mouse_check_button_pressed(mb_any) and canClick {
+		audio_play_sound(snd_Press,1,false);
 		return true;	
 	}
 	

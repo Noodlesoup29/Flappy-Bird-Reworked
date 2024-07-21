@@ -12,6 +12,10 @@ myQuit.sprite_index = spr_Quit;
 
 myContinue.myClickFunction = function() {
 	
+	if obj_Pause_menu.deleted_ == false {
+		audio_play_sound(snd_Back_button,1,false);
+	}
+	
 	obj_Pause_menu.deleted_ = true;
 	
 }
@@ -19,7 +23,7 @@ myContinue.myClickFunction = function() {
 myQuit.myClickFunction = function() {
 	if obj_Pause_menu.deleted_ == false {
 		transitionStart(Menu, Cave_in,Cave_out);
-		
+		audio_play_sound(snd_Chose_sound,1,false);
 		oPause.allObjs = noone;
 		ds_list_clear(oPause.list_of_objs);
 	}

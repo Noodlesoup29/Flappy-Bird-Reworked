@@ -17,7 +17,7 @@ exitBtn.image_yscale /= 3;
 
 flapModeBtn.myClickFunction = function() {
 	transitionStart(Flap_room,Cave_in,Cave_out);
-	
+	audio_play_sound(snd_Chose_sound,1,false);
 	if oMode_menu.deleted_ == false {
 		image_index = 1;
 	}
@@ -26,7 +26,7 @@ flapModeBtn.myClickFunction = function() {
 
 flyModeBtn.myClickFunction = function() {
 	transitionStart(Fly_room,Cave_in,Cave_out);	
-	
+	audio_play_sound(snd_Chose_sound,1,false);
 	if oMode_menu.deleted_ == false {
 		image_index = 1;
 	}
@@ -34,8 +34,12 @@ flyModeBtn.myClickFunction = function() {
 }
 
 exitBtn.myClickFunction = function() {
-	oMode_menu.deleted_ = true;
 	
+	if oMode_menu.deleted_ == false {
+		audio_play_sound(snd_Back_button,1,false);	
+	}
+	
+	oMode_menu.deleted_ = true;
 	if oMode_menu.deleted_ == false {
 		image_index = 1;
 	}
