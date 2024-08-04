@@ -19,7 +19,7 @@ if canFlap {
 		}
 	
 		if flappedOnce {
-			img_ang = lerp(img_ang,grav * 7,0.15);;
+			img_ang = lerp(img_ang,grav * 7,0.15);
 		} else {
 			if grav > -3 {
 				img_ang = lerp(img_ang,20,0.2);
@@ -27,11 +27,29 @@ if canFlap {
 				img_ang = lerp(img_ang,grav * 7,0.15);
 			}
 		}
+		
+		if keyboard_check(vk_space) or mouse_check_button(mb_any) {
+				
+			if inputBufferFix {
+				inputBufferTimeFix++;
+				if inputBufferTimeFix > 5 {
+					inputBufferFix = 0;	
+				}
+			} else {
+				inputBufferTimeFix = 0;	
+			}
+				
+		} else {
+			flapOnce = true;
+			inputBufferFix = true;
+			inputBufferTimeFix = 0;
+		}
 
-		if keyboard_check_pressed(vk_space) or mouse_check_button_pressed(mb_left) or device_mouse_check_button_pressed(0, mb_any){
+		if inputBufferTimeFix > 0 and flapOnce{
 			audio_play_sound(snd_Flap,1,false);
 			grav = 5;
 			flappedOnce = false;
+			flapOnce = false;
 		}
 	}
 	#endregion

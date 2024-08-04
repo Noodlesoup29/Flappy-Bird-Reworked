@@ -10,3 +10,7 @@ fall_sound = true;
 
 hSpeed = 4;
 rotation_number = 1;
+
+inputBufferFix = false;
+inputBufferTimeFix = 0;
+flapOnce = true;
