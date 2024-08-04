@@ -9,6 +9,10 @@ if canFlap {
 	if room == Flap_room {
 		y -= grav;
 		image_angle = img_ang
+		
+		if y < 0 {
+			grav = -4;	
+		}
 
 		if grav > -8 {
 			grav -= 0.3;
@@ -38,7 +42,7 @@ if canFlap {
 		if obj_Arrow_down.isHeld() {
 			y += 3;
 			targetAngle = -20;
-		} else if obj_Arrow_up.isHeld() {
+		} else if obj_Arrow_up.isHeld() and y > 0{
 			y -= 3;
 			targetAngle = 20;
 		} else {
